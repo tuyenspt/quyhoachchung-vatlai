@@ -103,14 +103,36 @@ select.chon { width: 100%; padding: 7px; border-radius: 8px; border: 1px solid v
 .tt hr { border: 0; border-top: 1px solid var(--vien); margin: 8px 0; }
 .dsach li b { font-weight: 600; }
 .mobile-mo { display: none; }
+
+/* ---------- kế thừa trang Kiểm tra CSDL: ô mẫu lớp, ký hiệu, khung thông tin, toạ độ ---------- */
+.loc-lop { margin-top: 8px; }
+.dong-lop .sw { flex: 0 0 18px; width: 18px; height: 14px; border: 1px solid rgba(0,0,0,.25); border-radius: 2px; }
+.dong-lop img.sw { height: 18px; border: 0; }
+.dong-lop .sw.tuyen { height: 0; border: 0; border-radius: 0; }
+.dong-lop .sw.diem { width: 12px; height: 12px; flex-basis: 12px; border-radius: 50%; margin: 0 3px; }
+.dong-lop .sw.chu { border: 0; font-style: normal; font-size: 11px; font-weight: 700; color: var(--phu); text-align: center; }
+.dong-lop .phong { background: none; border: 1px solid var(--vien); border-radius: 6px; color: var(--phu); cursor: pointer; padding: 1px 5px; font-size: 13px; }
+.dong-lop .phong:hover { color: var(--chinh); border-color: var(--chinh); }
+.cg img.kh { width: 20px; height: 20px; flex: 0 0 auto; }
+.cg img.kh.nho { width: 16px; height: 16px; vertical-align: middle; margin-right: 3px; }
+.cg-kt { flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--phu); }
+.khung-tt { position: absolute; z-index: 7; top: 56px; right: 54px; width: 330px; max-height: calc(100% - 110px); overflow: auto; display: none;
+  background: var(--the); color: var(--chu); border: 1px solid var(--vien); border-radius: 10px; box-shadow: var(--bong); padding: 10px 12px; font-size: 13px; }
+.khung-tt.mo { display: block; }
+.khung-tt .dong { position: sticky; top: 0; float: right; background: none; border: 0; font-size: 20px; line-height: 1; color: var(--phu); cursor: pointer; }
+.kt-toado { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--vien); color: var(--phu); font-size: 12px; line-height: 1.6; }
+.toa-do { position: absolute; z-index: 5; bottom: 28px; right: 8px; background: rgba(255,255,255,.85); color: #333; font-size: 12px; padding: 2px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.toa-do:empty { display: none; }
 @media (max-width: 760px) {
   .bang { width: auto; right: 10px; top: auto; bottom: 10px; max-height: 55%; }
   .cong-cu { right: 10px; left: 10px; max-width: none; justify-content: flex-start; top: 10px; }
   .dau nav a { padding: 4px 6px; font-size: 13px; }
   .dau .ten small { display: none; }
+  .khung-tt { left: 10px; right: 10px; width: auto; top: auto; bottom: 10px; max-height: 50%; }
+  .toa-do { display: none; }
 }
 @media print {
-  .bang, .cong-cu, .maplibregl-ctrl-top-right, .dau nav { display: none !important; }
+  .bang, .cong-cu, .maplibregl-ctrl-top-right, .dau nav, .toa-do { display: none !important; }
   body.bando { height: auto; }
   .khung { height: 180mm; }
 }
