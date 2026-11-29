@@ -41,6 +41,7 @@
           <div style="margin-top:8px">
             <select class="chon" id="chonThon" aria-label="Lọc theo thôn"><option value="">Toàn xã</option></select>
           </div>
+          <input class="tim loc-lop" id="locLop" placeholder="Lọc lớp…" autocomplete="off">
           <div id="cayLop"></div>
         </section>
         <section class="tab" id="tab-tim">
@@ -57,6 +58,7 @@
 
     <div class="cong-cu">
       <select id="chonNen" title="Bản đồ nền"></select>
+      <button id="nutNhan" title="Hiện tên đối tượng trên bản đồ">Aa Tên</button>
       <button id="nutTraCuu" title="Bấm vào bản đồ để xem loại đất hiện trạng và quy hoạch tại điểm">📍 Tra cứu tại điểm</button>
       <button id="nutDoDai">📏 Đo dài</button>
       <button id="nutDoDT">⬠ Đo diện tích</button>
@@ -65,10 +67,14 @@
       <button id="nutIn" title="In bản đồ">🖨</button>
     </div>
     <div class="ket-qua-do" id="ketQuaDo"></div>
+    <aside class="khung-tt tt" id="khungTT" aria-live="polite"></aside>
+    <div class="toa-do" id="toaDo"></div>
   </div>
 
   <script src="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
   <script src="assets/config.js"></script>
+  <script src="assets/kyhieu.js"></script>
+  <script src="assets/vn2000.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

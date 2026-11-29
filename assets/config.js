@@ -34,7 +34,9 @@ window.QHC = (function () {
     { id: "qh", ten: "Quy hoạch (đến năm 2045)" },
   ];
 
-  /* kieu: fill | line | circle | label
+  /* kieu: fill | line | circle | icon | label
+   * icon: ký hiệu vẽ sẵn trong assets/kyhieu.js; kyHieu = trường mã loại công trình, keThua = trường phanLoaiKeThua
+   *       (bỏ trống thì coi là hiện trạng, tô đỏ)
    * theo: tên trường để tô màu theo giá trị (bảng màu ở mau), domain: miền giá trị để ra nhãn chú giải
    * nhan: trường hiển thị chữ trên bản đồ */
   const LOP = [
@@ -48,16 +50,16 @@ window.QHC = (function () {
     { id: "QH21_ThuyVanTuyen", nhom: "ht", ten: "Kênh, mương", ban_ve: "QH-2.1", kieu: "line", mauCo: "#3d85c6", rong: 1 },
     { id: "QH24_GiaoThongTuyen", nhom: "ht", ten: "Giao thông hiện trạng", ban_ve: "QH-2.4", kieu: "line", theo: "capDuong", domain: "DM_CapDuong", mau: MAU_DUONG, rongTheo: RONG_DUONG },
     { id: "QH24_DienTuyen", nhom: "ht", ten: "Đường dây điện", ban_ve: "QH-2.4", kieu: "line", mauCo: "#e53935", rong: 1.5, dash: [4, 2] },
-    { id: "QH24_DienCongTrinh", nhom: "ht", ten: "Trạm biến áp", ban_ve: "QH-2.4", kieu: "circle", mauCo: "#e53935", r: 5 },
+    { id: "QH24_DienCongTrinh", nhom: "ht", ten: "Trạm biến áp", ban_ve: "QH-2.4", kieu: "icon", kyHieu: "loaiCongTrinh", domain: "DM_LoaiCTDien", nhan: "ten" },
     { id: "QH24_DeKe", nhom: "ht", ten: "Đê, kè", ban_ve: "QH-2.4", kieu: "line", mauCo: "#5d4037", rong: 3 },
     { id: "QH24_CTRNghiaTrang", nhom: "ht", ten: "Nghĩa trang hiện trạng", ban_ve: "QH-2.4", kieu: "fill", mauCo: "#7a8b6f", vien: "#4e5b45" },
-    { id: "QH23_CongTrinhHTXH", nhom: "ht", ten: "Công trình hạ tầng xã hội", ban_ve: "QH-2.3", kieu: "circle", theo: "loaiCongTrinh", domain: "DM_LoaiCongTrinhHTXH", mau: MAU_HTXH, r: 6, nhan: "ten" },
+    { id: "QH23_CongTrinhHTXH", nhom: "ht", ten: "Công trình hạ tầng xã hội", ban_ve: "QH-2.3", kieu: "icon", kyHieu: "loaiCongTrinh", domain: "DM_LoaiCongTrinhHTXH", nhan: "ten" },
 
     { id: "QH05_KhuDatQuyHoach", nhom: "qh", ten: "Sử dụng đất quy hoạch 2045", ban_ve: "QH-05", kieu: "fill", theo: "maLoaiDat", domain: "DM_LoaiDat", mau: MAU_LOAI_DAT },
     { id: "QH05_KhuPhatTrien", nhom: "qh", ten: "Khu phát triển, dự trữ", ban_ve: "QH-05", kieu: "fill", theo: "loaiKhu", domain: "DM_PhanKhuChucNang", mau: MAU_KHU, trongSuot: 0.45, vien: "#7f6000" },
     { id: "QH42_GiaoThongTuyen", nhom: "qh", ten: "Giao thông quy hoạch", ban_ve: "QH-4.2", kieu: "line", theo: "capDuong", domain: "DM_CapDuong", mau: MAU_DUONG, rongTheo: RONG_DUONG },
     { id: "QH46_NghiaTrang", nhom: "qh", ten: "Nghĩa trang quy hoạch", ban_ve: "QH-4.6", kieu: "fill", mauCo: "#7a8b6f", vien: "#2e3b25" },
-    { id: "QH03_CongTrinhHTXH", nhom: "qh", ten: "Công trình HTXH quy hoạch", ban_ve: "QH-03", kieu: "circle", mauCo: "#8e24aa", r: 6, nhan: "ten" },
+    { id: "QH03_CongTrinhHTXH", nhom: "qh", ten: "Công trình HTXH quy hoạch", ban_ve: "QH-03", kieu: "icon", kyHieu: "loaiCongTrinh", domain: "DM_LoaiCongTrinhHTXH", keThua: "phanLoaiKeThua", nhan: "ten" },
   ];
 
   // Chuyên đề: bộ lớp bật sẵn, mở bằng ban-do.html?cd=<id>
@@ -83,10 +85,16 @@ window.QHC = (function () {
   ];
 
   // Bản đồ nền
+  // Google: dùng ô bản đồ trực tiếp như trang Kiểm tra CSDL; điều khoản Google Maps Platform không cho phép
+  // cách này trên trang công khai, muốn dùng chính thức cần khoá API (Map Tiles API). Xoá 3 dòng google* để tắt.
+  const G = (lyrs) => ["0", "1", "2", "3"].map((s) => `https://mt${s}.google.com/vt/lyrs=${lyrs}&hl=vi&x={x}&y={y}&z={z}`);
   const NEN = [
-    { id: "osm", ten: "Đường phố", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], max: 19,
+    { id: "osm", ten: "OpenStreetMap", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], max: 19,
       attribution: "© OpenStreetMap contributors" },
-    { id: "vetinh", ten: "Vệ tinh", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], max: 19,
+    { id: "gmap", ten: "Google Maps", tiles: G("m"), max: 20, attribution: "© Google" },
+    { id: "ghyb", ten: "Google vệ tinh + nhãn", tiles: G("y"), max: 20, attribution: "© Google" },
+    { id: "gsat", ten: "Google vệ tinh", tiles: G("s"), max: 20, attribution: "© Google" },
+    { id: "vetinh", ten: "Ảnh vệ tinh Esri", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], max: 19,
       attribution: "Ảnh © Esri, Maxar, Earthstar Geographics" },
     { id: "trong", ten: "Không nền", tiles: null },
   ];
@@ -94,5 +102,11 @@ window.QHC = (function () {
   // Trường ẩn trong khung thông tin
   const AN_TRUONG = ["maBanVe", "phanLoai", "qhDau", "qhCuoi", "nguon"];
 
-  return { MAU_LOAI_DAT, LOP, NHOM, CHUYEN_DE, NEN, AN_TRUONG, DATA: "data/" };
+  // Nhãn chủ quyền hiện khi thu nhỏ bản đồ (kế thừa trang Kiểm tra CSDL)
+  const CHU_QUYEN = [
+    { ten: "QUẦN ĐẢO HOÀNG SA\n(VIỆT NAM)", toaDo: [112.0, 16.45] },
+    { ten: "QUẦN ĐẢO TRƯỜNG SA\n(VIỆT NAM)", toaDo: [114.2, 10.2] },
+  ];
+
+  return { MAU_LOAI_DAT, LOP, NHOM, CHUYEN_DE, NEN, AN_TRUONG, CHU_QUYEN, DATA: "data/" };
 })();

@@ -11,11 +11,13 @@
   const LOP = Object.fromEntries(C.LOP.filter((l) => meta.lop[l.id]).map((l) => [l.id, l]));
   const THU_TU = C.LOP.map((l) => l.id).filter((id) => LOP[id]);
   const cache = {};
-  const trangThai = { hien: new Set(), mo: {}, thon: qs.get("thon") || "", cheDo: null, cd: qs.get("cd") || "" };
+  const trangThai = { hien: new Set(), mo: {}, thon: qs.get("thon") || "", cheDo: null, cd: qs.get("cd") || "", nhan: qs.get("nhan") !== "0" };
+  const KH = window.KYHIEU;
 
   // ---------- tiện ích ----------
   const so = (v, d = 2) => Number(v).toLocaleString("vi-VN", { maximumFractionDigits: d });
   const nhanMien = (dom, v) => (dom && meta.domains[dom] && meta.domains[dom].values[String(v)]) || v;
+  const boDau = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   const taiDuLieu = (id) => (cache[id] ||= fetch(C.DATA + id + ".geojson").then((r) => r.json()));
   function duyetToaDo(g, fn) {
     const t = g.type, c = g.coordinates;
@@ -85,6 +87,15 @@
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
   await new Promise((r) => map.on("load", r));
 
+  // ký hiệu điểm + nhãn chủ quyền, gọi cho cả bản đồ chính và bản đồ so sánh
+  function caiDat(m) {
+    for (const l of C.LOP) if (l.kieu === "icon") KH.dangKy(m, Object.keys(meta.domains[l.domain]?.values || {}));
+    m.addSource("chu-quyen", { type: "geojson", data: { type: "FeatureCollection", features: C.CHU_QUYEN.map((x) => ({ type: "Feature", geometry: { type: "Point", coordinates: x.toaDo }, properties: { ten: x.ten } })) } });
+    m.addLayer({ id: "chu-quyen", type: "symbol", source: "chu-quyen", maxzoom: 9, layout: { "text-field": ["get", "ten"], "text-font": ["Open Sans Semibold"],
+      "text-size": 12, "text-allow-overlap": true, "text-letter-spacing": 0.05 }, paint: { "text-color": "#0d47a1", "text-halo-color": "#e3f2fd", "text-halo-width": 2 } });
+  }
+  caiDat(map);
+
   function datNen(m, id) {
     for (const n of C.NEN) if (n.tiles) m.setLayoutProperty("nen-" + n.id, "visibility", n.id === id ? "visible" : "none");
   }
@@ -99,6 +110,7 @@
     if (l.kieu === "fill") p.push(l.id + "-f", l.id + "-v");
     if (l.kieu === "line") p.push(l.id + "-l");
     if (l.kieu === "circle") p.push(l.id + "-c");
+    if (l.kieu === "icon") p.push(l.id + "-i");
     if (l.nhan) p.push(l.id + "-n");
     return p;
   }
@@ -123,11 +135,20 @@
       m.addLayer({ id: id + "-l", type: "line", source: id, layout: { "line-cap": "round", "line-join": "round" }, paint }, truoc);
     } else if (l.kieu === "circle") {
       m.addLayer({ id: id + "-c", type: "circle", source: id, paint: { "circle-color": bieuThucMau(l), "circle-radius": l.r || 5, "circle-stroke-color": "#fff", "circle-stroke-width": 1.5, "circle-opacity": op } }, truoc);
+    } else if (l.kieu === "icon") {
+      const tt = l.keThua ? ["to-string", ["coalesce", ["get", l.keThua], "ht"]] : "ht";
+      const loai = ["match", ["get", l.kyHieu], Object.keys(meta.domains[l.domain]?.values || {}), ["get", l.kyHieu], "khac"];
+      m.addLayer({ id: id + "-i", type: "symbol", source: id, layout: { "icon-image": ["concat", "kh-", loai, "-", tt],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 11, 0.55, 15, 0.85, 18, 1.1], "icon-allow-overlap": true, "icon-ignore-placement": true },
+        paint: { "icon-opacity": op } });
     }
     if (l.nhan) {
-      m.addLayer({ id: id + "-n", type: "symbol", source: id, minzoom: l.minzoom || (l.kieu === "circle" ? 14 : 11),
+      const bk = l.kieu === "icon";
+      m.addLayer({ id: id + "-n", type: "symbol", source: id, minzoom: l.minzoom || (l.kieu === "circle" || bk ? 14 : 11),
         layout: { "text-field": ["get", l.nhan], "text-font": ["Open Sans Semibold"], "text-size": l.kieu === "label" ? 11 : 12,
-          "symbol-placement": "point", "text-offset": l.kieu === "circle" ? [0, 1.1] : [0, 0], "text-anchor": l.kieu === "circle" ? "top" : "center",
+          visibility: trangThai.nhan ? "visible" : "none",
+          "symbol-placement": "point", "text-offset": l.kieu === "circle" ? [0, 1.1] : bk ? [1.4, 0] : [0, 0],
+          "text-anchor": l.kieu === "circle" ? "top" : bk ? "left" : "center", "text-justify": bk ? "left" : "center",
           "text-max-width": 8, "text-allow-overlap": false },
         paint: { "text-color": l.id === "NEN_RanhGioiThon" ? "#4a148c" : "#333", "text-halo-color": "#fff", "text-halo-width": 1.4, "text-opacity": op } });
     }
@@ -140,7 +161,7 @@
   async function datHien(id, on) {
     on ? trangThai.hien.add(id) : trangThai.hien.delete(id);
     if (on) await themLop(map, id);
-    for (const p of cacPhan(LOP[id])) if (map.getLayer(p)) map.setLayoutProperty(p, "visibility", on ? "visible" : "none");
+    for (const p of cacPhan(LOP[id])) if (map.getLayer(p)) map.setLayoutProperty(p, "visibility", on && (trangThai.nhan || !p.endsWith("-n") || LOP[id].kieu === "label") ? "visible" : "none");
     const cb = document.querySelector(`input[data-lop="${id}"]`);
     if (cb) cb.checked = on;
     veChuGiai();
@@ -151,22 +172,43 @@
     for (const p of cacPhan(l)) {
       if (!map.getLayer(p)) continue;
       const t = map.getLayer(p).type;
-      const prop = { fill: "fill-opacity", line: "line-opacity", circle: "circle-opacity", symbol: "text-opacity" }[t];
+      const prop = { fill: "fill-opacity", line: "line-opacity", circle: "circle-opacity", symbol: p.endsWith("-i") ? "icon-opacity" : "text-opacity" }[t];
       map.setPaintProperty(p, prop, t === "fill" ? (l.trongSuot ?? 0.85) * v : v);
     }
   }
 
   // ---------- cây lớp ----------
+  // ô mẫu của lớp: ký hiệu điểm, nét tuyến hoặc màu vùng
+  function oMau(l) {
+    if (l.kieu === "icon") return `<img class="sw" alt="" src="${KH.anh(Object.keys(meta.domains[l.domain]?.values || {})[0] || "khac", l.keThua ? "3" : "ht")}">`;
+    const mau = l.mauCo || Object.values(l.mau || {})[0] || "#888";
+    if (l.kieu === "line") return `<i class="sw tuyen" style="border-top:3px ${l.dash ? "dashed" : "solid"} ${mau}"></i>`;
+    if (l.kieu === "circle") return `<i class="sw diem" style="background:${mau}"></i>`;
+    if (l.kieu === "label") return `<i class="sw chu">Aa</i>`;
+    return `<i class="sw" style="background:${l.theo ? `linear-gradient(135deg,${Object.values(l.mau).slice(0, 4).join(",")})` : mau};border-color:${l.vien || "rgba(0,0,0,.3)"}"></i>`;
+  }
+  const DV = (h) => (/Point/.test(h) ? "điểm" : /Line/.test(h) ? "đường" : "vùng");
   $("cayLop").innerHTML = C.NHOM.map((n) => {
     const ds = THU_TU.filter((id) => LOP[id].nhom === n.id);
-    return `<div class="nhom-lop"><h4>${n.ten}</h4>` + ds.map((id) => {
+    return `<div class="nhom-lop"><h4>${n.ten} <small>(${ds.length})</small></h4>` + ds.map((id) => {
       const l = LOP[id], m = meta.lop[id];
-      return `<div class="dong-lop"><input type="checkbox" id="cb-${id}" data-lop="${id}">
-        <label for="cb-${id}">${l.ten} <small>${l.ban_ve || ""}</small><br><span class="tai">${m.soDoiTuong.toLocaleString("vi-VN")} đối tượng · ${m.kichThuocKB < 100 ? so(m.kichThuocKB, 0) + " KB" : so(m.kichThuocKB / 1024, 1) + " MB"}</span></label>
-        <input type="range" min="0" max="1" step="0.1" value="1" data-mo="${id}" title="Độ trong suốt"></div>`;
+      return `<div class="dong-lop" data-ten="${boDau(l.ten + " " + id + " " + (l.ban_ve || ""))}"><input type="checkbox" id="cb-${id}" data-lop="${id}">${oMau(l)}
+        <label for="cb-${id}" title="${id}">${l.ten} <small>${l.ban_ve || ""}</small><br><span class="tai">${m.soDoiTuong.toLocaleString("vi-VN")} ${DV(m.hinhHoc)} · ${m.kichThuocKB < 100 ? so(m.kichThuocKB, 0) + " KB" : so(m.kichThuocKB / 1024, 1) + " MB"}</span></label>
+        <input type="range" min="0" max="1" step="0.1" value="1" data-mo="${id}" title="Độ trong suốt">
+        <button class="phong" data-phong="${id}" title="Phóng tới lớp">⤢</button></div>`;
     }).join("") + "</div>";
   }).join("");
   $("cayLop").addEventListener("change", (e) => { if (e.target.dataset.lop) datHien(e.target.dataset.lop, e.target.checked); });
+  $("cayLop").addEventListener("click", async (e) => {
+    const id = e.target.dataset.phong; if (!id) return;
+    if (!trangThai.hien.has(id)) await datHien(id, true);
+    map.fitBounds(meta.lop[id].bbox, { padding: 40, maxZoom: 17 });
+  });
+  $("locLop").addEventListener("input", () => {
+    const q = boDau($("locLop").value.trim());
+    document.querySelectorAll("#cayLop .dong-lop").forEach((d) => (d.style.display = !q || d.dataset.ten.includes(q) ? "" : "none"));
+    document.querySelectorAll("#cayLop .nhom-lop").forEach((g) => (g.style.display = [...g.querySelectorAll(".dong-lop")].some((d) => d.style.display !== "none") ? "" : "none"));
+  });
   $("cayLop").addEventListener("input", (e) => { if (e.target.dataset.mo) datTrongSuot(e.target.dataset.mo, +e.target.value); });
 
   // ---------- chú giải ----------
@@ -178,6 +220,16 @@
       const kieuO = l.kieu === "line" ? "tuyen" : l.kieu === "circle" ? "diem" : "";
       h += `<h5>${l.ten}</h5>`;
       if (l.kieu === "label") { h += `<div class="cg"><span>Chữ trên bản đồ</span></div>`; continue; }
+      if (l.kieu === "icon") {
+        const data = await taiDuLieu(id), dem = {};
+        for (const f of data.features) { const v = f.properties[l.kyHieu]; dem[v] = (dem[v] || 0) + 1; }
+        const tt = l.keThua ? "3" : "ht";
+        Object.entries(dem).sort((a, b) => b[1] - a[1]).forEach(([v, n]) => {
+          h += `<div class="cg"><img class="kh" alt="" src="${KH.anh(v, tt)}">${nhanMien(l.domain, v)} <small>${n}</small></div>`;
+        });
+        if (l.keThua) h += `<div class="cg cg-kt">${["1", "2", "3"].map((k) => `<span><img class="kh nho" alt="" src="${KH.anh("khac", k)}">${KH.TRANG_THAI[k].ten}</span>`).join("")}</div>`;
+        continue;
+      }
       if (!l.theo) { h += `<div class="cg"><i class="${kieuO}" style="background:${l.mauCo}"></i>${l.ten}</div>`; continue; }
       const data = await taiDuLieu(id);
       const dem = {};
@@ -229,19 +281,33 @@
     let h = "<table>";
     for (const [k, v] of Object.entries(p)) {
       if (v == null || v === "" || C.AN_TRUONG.includes(k) || !tr[k]) continue;
-      let gt = tr[k].domain ? `${v} – ${nhanMien(tr[k].domain, v)}` : typeof v === "number" ? so(v, 4) : v;
+      let gt = tr[k].domain ? `${v} – ${nhanMien(tr[k].domain, v)}` : typeof v === "number" ? (/^nam/.test(k) ? v : so(v, 4)) : v;
       if (k === "maThon") { const t = dsThon.find((x) => x.maThon === v); if (t && t.tenThon) gt = `${v} – ${t.tenThon}`; }
       h += `<tr><td>${tr[k].alias}</td><td>${gt}</td></tr>`;
     }
     return h + "</table>";
   }
-  const popup = new maplibregl.Popup({ maxWidth: "340px" });
+  // Khung thông tin đặt cố định bên phải bản đồ (kế thừa trang Kiểm tra CSDL), giữ giao diện kiểu Popup
+  const popup = {
+    ll: null,
+    setLngLat(ll) { this.ll = ll; return this; },
+    setHTML(h) {
+      const ll = this.ll, td = ll ? `<div class="kt-toado"><b>Vị trí bấm</b><br>VN-2000: ${window.VN2000.chuoi(ll.lng, ll.lat)}<br>WGS84: ${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)} ·
+        <a href="https://www.google.com/maps?q=${ll.lat.toFixed(6)},${ll.lng.toFixed(6)}" target="_blank" rel="noopener">Google Maps</a></div>` : "";
+      $("khungTT").innerHTML = `<button class="dong" id="dongTT" title="Đóng">×</button>${h}${td}`;
+      $("dongTT").onclick = () => this.remove();
+      return this;
+    },
+    addTo() { $("khungTT").classList.add("mo"); return this; },
+    remove() { $("khungTT").classList.remove("mo"); toSang(null); return this; },
+  };
   map.on("click", async (e) => {
     if (trangThai.cheDo === "dai" || trangThai.cheDo === "dt") return;
     if (trangThai.cheDo === "tracuu") return traCuuTaiDiem(e.lngLat);
     const ids = [...trangThai.hien].flatMap((id) => cacPhan(LOP[id]).filter((p) => !p.endsWith("-n") && !p.endsWith("-v") && map.getLayer(p)));
     const fs = map.queryRenderedFeatures(e.point, { layers: ids });
     if (!fs.length) { popup.remove(); return; }
+    fs.sort((a, b) => (a.layer.type === "symbol" ? -1 : 0) - (b.layer.type === "symbol" ? -1 : 0));
     const theoLop = {};
     for (const f of fs) { const id = f.layer.source; (theoLop[id] ||= []).length < 2 && theoLop[id].push(f); }
     let h = '<div class="tt">';
@@ -279,7 +345,6 @@
   }
 
   // ---------- tìm kiếm ----------
-  const boDau = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   let chiMuc = [];
   async function lapChiMuc(coO) {
     const out = [];
@@ -311,9 +376,10 @@
     const id = $("chonDS").value, l = LOP[id];
     const d = await taiDuLieu(id);
     const rows = d.features.map((f, i) => ({ f, i, p: f.properties })).filter((x) => !trangThai.thon || x.p.maThon === trangThai.thon);
-    rows.sort((a, b) => String(a.p[l.theo] || "").localeCompare(String(b.p[l.theo] || "")) || String(a.p.ten || "").localeCompare(String(b.p.ten || "")));
+    const theo = l.theo || l.kyHieu;
+    rows.sort((a, b) => String(a.p[theo] || "").localeCompare(String(b.p[theo] || "")) || String(a.p.ten || "").localeCompare(String(b.p.ten || "")));
     $("ds").innerHTML = `<li style="cursor:default"><small>${rows.length} đối tượng${trangThai.thon ? " trong thôn đang chọn" : ""}</small></li>` +
-      rows.map((x) => `<li data-i="${x.i}"><b>${x.p.ten || x.p.tenDuAn || x.p.maDoiTuong}</b><small>${l.theo ? nhanMien(l.domain, x.p[l.theo]) : ""}${x.p.dienTich ? " · " + so(x.p.dienTich) + " ha" : ""} · ${x.p.maThon || ""}</small></li>`).join("");
+      rows.map((x) => `<li data-i="${x.i}"><b>${x.p.ten || x.p.tenDuAn || x.p.maDoiTuong}</b><small>${theo ? nhanMien(l.domain, x.p[theo]) : ""}${x.p.dienTich ? " · " + so(x.p.dienTich) + " ha" : ""} · ${x.p.maThon || ""}</small></li>`).join("");
   }
   $("chonDS").onchange = veDanhSach;
   $("ds").onclick = async (e) => {
@@ -390,6 +456,7 @@
       mapB = new maplibregl.Map({ container: "mapB", style: kieuNen(), center: map.getCenter(), zoom: map.getZoom(), attributionControl: false });
       await new Promise((r) => mapB.on("load", r));
       datNen(mapB, $("chonNen").value);
+      caiDat(mapB);
       for (const id of ["QH05_KhuDatQuyHoach", "NEN_RanhGioiThon", "NEN_RanhGioiXa"]) await themLop(mapB, id);
       dongBo(map, mapB); dongBo(mapB, map);
       mapB.on("click", (e) => map.fire("click", { lngLat: e.lngLat, point: e.point, originalEvent: e.originalEvent }));
@@ -412,6 +479,22 @@
     setTimeout(() => ($("nutChiaSe").textContent = "🔗"), 1500);
   };
   $("nutIn").onclick = () => window.print();
+
+  // ---------- hiện tên đối tượng ----------
+  function datNhan(on) {
+    trangThai.nhan = on;
+    $("nutNhan").classList.toggle("on", on);
+    for (const m of [map, mapB].filter(Boolean))
+      for (const id of Object.keys(LOP)) if (LOP[id].kieu !== "label" && m.getLayer(id + "-n"))
+        m.setLayoutProperty(id + "-n", "visibility", on && (m !== map || trangThai.hien.has(id)) ? "visible" : "none");
+    const u = new URL(location); on ? u.searchParams.delete("nhan") : u.searchParams.set("nhan", "0"); history.replaceState(null, "", u);
+  }
+  $("nutNhan").onclick = () => datNhan(!trangThai.nhan);
+  $("nutNhan").classList.toggle("on", trangThai.nhan);
+
+  // ---------- toạ độ con trỏ (VN-2000) ----------
+  map.on("mousemove", (e) => { $("toaDo").textContent = "VN-2000 " + window.VN2000.chuoi(e.lngLat.lng, e.lngLat.lat); });
+  map.on("mouseout", () => ($("toaDo").textContent = ""));
 
   // ---------- khởi động ----------
   await moChuyenDe(trangThai.cd || "quy-hoach-sdd");

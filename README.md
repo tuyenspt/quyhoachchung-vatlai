@@ -15,6 +15,13 @@ Trang web tĩnh tra cứu **Quy hoạch chung xã Vật Lại, thành phố Hà 
 - **So sánh** hiện trạng – quy hoạch bằng thanh trượt.
 - Lọc theo thôn, tìm kiếm không dấu (thôn, địa danh, công trình, mã ô), danh sách công trình.
 - Đo dài, đo diện tích, định vị, toàn màn hình, sao chép liên kết, in.
+- Kế thừa từ trang "Kiểm tra CSDL quy hoạch": nền Google Maps / Google vệ tinh (có và không nhãn) / OpenStreetMap / ảnh Esri / không nền;
+  ký hiệu điểm vẽ sẵn (vòng nét đứt, màu theo tính kế thừa: đỏ giữ nguyên, đỏ + xanh nâng cấp, xanh xây mới) cho công trình HTXH và trạm điện;
+  nút **Aa Tên** bật/tắt tên đối tượng; nhãn Quần đảo Hoàng Sa, Trường Sa (Việt Nam) khi thu nhỏ; cây lớp có ô mẫu, số điểm/đường/vùng,
+  nút phóng tới lớp và ô lọc lớp; khung thông tin cố định bên phải kèm toạ độ VN-2000 và WGS84 của điểm bấm; toạ độ VN-2000 theo con trỏ.
+
+> Nền Google dùng ô bản đồ trực tiếp như trang Kiểm tra CSDL. Điều khoản Google Maps Platform không cho phép cách này trên trang công khai;
+> muốn dùng chính thức cần khoá API (Map Tiles API). Xoá 3 dòng `gmap`, `ghyb`, `gsat` trong `assets/config.js` để tắt.
 
 ## Công nghệ
 
