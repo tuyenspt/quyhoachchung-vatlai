@@ -1,0 +1,6 @@
+{
+"type": "FeatureCollection",
+"features": [
+{ "type": "Feature", "properties": { "maDoiTuong": "X00000LQ3600000001", "ten": "Trường Liên Cấp1,2 Mở Mới 10.5ha", "maBanVe": "QH-03", "phanLoai": "Q", "maThon": "T09", "loaiCongTrinh": "GD_K", "dienTichDat": null, "quyMo": null, "phanLoaiKeThua": 3, "giaiDoan": "GD2045", "qhDau": "2026-01-01T00:00:00Z", "qhCuoi": "2045-12-31T00:00:00Z", "nguon": "Bản vẽ QH sử dụng đất xã Vật Lại (DWG 11/2024), lớp TEXT", "ghiChu": "Vị trí lấy theo điểm chèn nhãn tên" }, "geometry": { "type": "Point", "coordinates": [ 105.397942, 21.220812 ] } }
+]
+}

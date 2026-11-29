@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản đồ QHC Vật Lại</title>
+  <meta name="description" content="Bản đồ tra cứu quy hoạch chung xã Vật Lại: lớp hiện trạng, quy hoạch, chú giải, tìm kiếm, đo đạc, so sánh.">
+  <link rel="stylesheet" href="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bando">
+  <header class="dau">
+    <a href="./" class="ten">Quy hoạch chung xã Vật Lại<small>Bản đồ số tra cứu quy hoạch, đến năm 2045</small></a>
+    <nav>
+      <a href="./">Trang chủ</a>
+      <a href="ban-do.html" class="on">Bản đồ</a>
+      <a href="ban-do.html?cd=so-sanh">So sánh</a>
+      <a href="./#can-bang-dat">Số liệu</a>
+    </nav>
+  </header>
+  <div class="canhbao">Dữ liệu dự thảo, chỉ để tham khảo. Không dùng thay hồ sơ quy hoạch được phê duyệt.</div>
+
+  <div class="khung" id="khung">
+    <div id="map"></div>
+    <div id="mapB"></div>
+    <div class="thanh-truot" id="thanhTruot"></div>
+    <div class="nhan-ss" style="left:10px;margin-left:330px" id="nhanTrai">Hiện trạng 2025</div>
+    <div class="nhan-ss" style="right:60px">Quy hoạch 2045</div>
+
+    <aside class="bang" id="bang">
+      <div class="the-tab">
+        <button data-tab="tab-lop" class="on">Lớp</button>
+        <button data-tab="tab-tim">Tìm kiếm</button>
+        <button data-tab="tab-cg">Chú giải</button>
+        <button data-tab="tab-ds">Danh sách</button>
+        <button class="thu" id="thuGon" title="Thu gọn">▾</button>
+      </div>
+      <div class="noidung">
+        <section class="tab on" id="tab-lop">
+          <select class="chon" id="chonCD" aria-label="Chuyên đề"></select>
+          <div style="margin-top:8px">
+            <select class="chon" id="chonThon" aria-label="Lọc theo thôn"><option value="">Toàn xã</option></select>
+          </div>
+          <div id="cayLop"></div>
+        </section>
+        <section class="tab" id="tab-tim">
+          <input class="tim" id="oTim" placeholder="Tên thôn, địa danh, công trình, mã ô (vd ONT-0012)…" autocomplete="off">
+          <ul class="kq-tim" id="kqTim"></ul>
+        </section>
+        <section class="tab chu-giai" id="tab-cg"></section>
+        <section class="tab" id="tab-ds">
+          <select class="chon" id="chonDS"></select>
+          <ul class="kq-tim dsach" id="ds"></ul>
+        </section>
+      </div>
+    </aside>
+
+    <div class="cong-cu">
+      <select id="chonNen" title="Bản đồ nền"></select>
+      <button id="nutTraCuu" title="Bấm vào bản đồ để xem loại đất hiện trạng và quy hoạch tại điểm">📍 Tra cứu tại điểm</button>
+      <button id="nutDoDai">📏 Đo dài</button>
+      <button id="nutDoDT">⬠ Đo diện tích</button>
+      <button id="nutSoSanh">↔ So sánh</button>
+      <button id="nutChiaSe" title="Sao chép liên kết vị trí hiện tại">🔗</button>
+      <button id="nutIn" title="In bản đồ">🖨</button>
+    </div>
+    <div class="ket-qua-do" id="ketQuaDo"></div>
+  </div>
+
+  <script src="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quy hoạch chung xã Vật Lại</title>
+  <meta name="description" content="Bản đồ số quy hoạch chung xã Vật Lại, thành phố Hà Nội đến năm 2045: hiện trạng, quy hoạch sử dụng đất, giao thông, hạ tầng.">
+  <link rel="stylesheet" href="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="dau">
+    <a href="./" class="ten">Quy hoạch chung xã Vật Lại<small>Bản đồ số tra cứu quy hoạch, đến năm 2045</small></a>
+    <nav>
+      <a href="./" class="on">Trang chủ</a>
+      <a href="ban-do.html">Bản đồ</a>
+      <a href="ban-do.html?cd=so-sanh">So sánh</a>
+      <a href="#can-bang-dat">Số liệu</a>
+      <a href="#tai-lieu">Dữ liệu</a>
+    </nav>
+  </header>
+  <div class="canhbao">Dữ liệu dự thảo, dựng từ bản vẽ CAD, chưa phải hồ sơ được phê duyệt. Mã ĐVHC xã đang để tạm 00000. Số liệu chỉ để tham khảo.</div>
+
+  <main class="trang">
+    <section class="hero">
+      <div>
+        <h1 id="tenDoAn">Quy hoạch chung xã Vật Lại, thành phố Hà Nội đến năm 2045</h1>
+        <p id="moTa">Tra cứu hiện trạng và định hướng quy hoạch trên bản đồ: sử dụng đất, khu phát triển, giao thông, hạ tầng xã hội và hạ tầng kỹ thuật, theo từng thôn.</p>
+        <a class="nut" href="ban-do.html">Mở bản đồ</a>
+        <a class="nut phu" href="ban-do.html?cd=so-sanh">So sánh hiện trạng và quy hoạch</a>
+      </div>
+      <div id="banDoNho"></div>
+    </section>
+
+    <section class="so-lieu" id="soLieu"></section>
+
+    <h2>Chuyên đề bản đồ</h2>
+    <div class="luoi-cd" id="chuyenDe"></div>
+
+    <h2 id="can-bang-dat">Cân bằng sử dụng đất (dự thảo quyết định)</h2>
+    <div class="bang-cuon"><table id="bangCBD"></table></div>
+
+    <h2>Các thôn</h2>
+    <div class="bang-cuon"><table id="bangThon"></table></div>
+
+    <h2 id="tai-lieu">Dữ liệu mở</h2>
+    <p>Mỗi lớp bản đồ là một file GeoJSON (WGS84) tải trực tiếp được. Cấu trúc dữ liệu và cách cập nhật xem tại
+      <a href="https://github.com/tuyenspt/quyhoachchung-vatlai/blob/main/docs/CAU_TRUC_DU_LIEU.md">docs/CAU_TRUC_DU_LIEU.md</a> và <a href="https://github.com/tuyenspt/quyhoachchung-vatlai/blob/main/docs/HUONG_DAN.md">docs/HUONG_DAN.md</a>.</p>
+    <div class="bang-cuon"><table id="bangLop"></table></div>
+  </main>
+  <footer class="chan">Bản đồ số QHC xã Vật Lại · dữ liệu dự thảo · bản đồ nền © OpenStreetMap, ảnh vệ tinh © Esri</footer>
+
+  <script src="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>

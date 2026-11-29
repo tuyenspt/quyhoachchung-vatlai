@@ -1,0 +1,1835 @@
+{
+ "doAn": {
+  "maDoAn": "QHC-VATLAI-2045",
+  "tenDoAn": "Quy hoạch chung xã Vật Lại, thành phố Hà Nội đến năm 2045",
+  "loaiQuyHoach": "Quy hoạch chung xã",
+  "coQuanToChucLap": "UBND xã Vật Lại",
+  "coQuanPheDuyet": "UBND thành phố Hà Nội",
+  "soQuyetDinh": "(dự thảo)",
+  "namCoSo": 2025,
+  "namQuyHoach": 2045,
+  "dienTichLapQH": 5183.66,
+  "danSoDuBao": 75000,
+  "tyLe": "1/10.000",
+  "ghiChu": "Sáp nhập 05 xã cũ Thái Hòa, Phú Sơn, Đồng Thái, Phú Châu, Vật Lại (NQ 1656/NQ-UBTVQH15)"
+ },
+ "tongDienTich": 5183.66,
+ "canBangDat": [
+  {
+   "stt": "1",
+   "maNhomDat": "NNP",
+   "ten": "Đất nông nghiệp",
+   "maLoaiDat": "NNP",
+   "ht2025": 3399.73,
+   "qh2045": 2387.39
+  },
+  {
+   "stt": "1.1",
+   "maNhomDat": "NNP_SX",
+   "ten": "Đất sản xuất nông nghiệp",
+   "maLoaiDat": "LUA; HNK; LCN",
+   "ht2025": 3029.67,
+   "qh2045": 2212.07
+  },
+  {
+   "stt": "1.2",
+   "maNhomDat": "NNP_LN",
+   "ten": "Đất lâm nghiệp",
+   "maLoaiDat": "RDD; RPH; RSX",
+   "ht2025": null,
+   "qh2045": null
+  },
+  {
+   "stt": "1.3",
+   "maNhomDat": "NNP_TS",
+   "ten": "Đất nuôi trồng thủy sản",
+   "maLoaiDat": "NTS",
+   "ht2025": 195.98,
+   "qh2045": 144.73
+  },
+  {
+   "stt": "1.4",
+   "maNhomDat": "NNP_LM",
+   "ten": "Đất làm muối",
+   "maLoaiDat": "LMU",
+   "ht2025": null,
+   "qh2045": null
+  },
+  {
+   "stt": "1.5",
+   "maNhomDat": "NNP_K",
+   "ten": "Đất nông nghiệp khác",
+   "maLoaiDat": "NKH; CNT",
+   "ht2025": 174.08,
+   "qh2045": 30.59
+  },
+  {
+   "stt": "2",
+   "maNhomDat": "PNN",
+   "ten": "Đất xây dựng",
+   "maLoaiDat": "PNN",
+   "ht2025": 1266.59,
+   "qh2045": 2309.49
+  },
+  {
+   "stt": "2.1",
+   "maNhomDat": "PNN_O",
+   "ten": "Đất ở",
+   "maLoaiDat": "ONT",
+   "ht2025": 315.02,
+   "qh2045": 379.0
+  },
+  {
+   "stt": "2.2",
+   "maNhomDat": "PNN_CC",
+   "ten": "Đất công cộng",
+   "maLoaiDat": "TSC; DYT; DGD; DVH; DCH; DBV",
+   "ht2025": 57.43,
+   "qh2045": 89.19
+  },
+  {
+   "stt": "2.3",
+   "maNhomDat": "PNN_CX",
+   "ten": "Đất cây xanh, thể dục, thể thao",
+   "maLoaiDat": "DTT; DKV",
+   "ht2025": 11.59,
+   "qh2045": 193.08
+  },
+  {
+   "stt": "2.4",
+   "maNhomDat": "PNN_TG",
+   "ten": "Đất tôn giáo, danh lam thắng cảnh, di tích, đình đền",
+   "maLoaiDat": "DDD; TON; TIN",
+   "ht2025": 20.51,
+   "qh2045": 21.76
+  },
+  {
+   "stt": "2.5",
+   "maNhomDat": "PNN_CN",
+   "ten": "Đất công nghiệp, tiểu thủ công nghiệp và làng nghề",
+   "maLoaiDat": "SKK; SKN; SKC",
+   "ht2025": 6.11,
+   "qh2045": 287.15
+  },
+  {
+   "stt": "2.6",
+   "maNhomDat": "PNN_KS",
+   "ten": "Đất khoáng sản và sản xuất vật liệu xây dựng",
+   "maLoaiDat": "SKS",
+   "ht2025": 2.77,
+   "qh2045": 2.77
+  },
+  {
+   "stt": "2.7",
+   "maNhomDat": "PNN_K",
+   "ten": "Đất xây dựng các chức năng khác",
+   "maLoaiDat": "DKH; DXH; DNG; TMD; DSK",
+   "ht2025": 0.52,
+   "qh2045": 49.18
+  },
+  {
+   "stt": "2.8",
+   "maNhomDat": "PNN_HT",
+   "ten": "Đất hạ tầng kỹ thuật",
+   "maLoaiDat": "",
+   "ht2025": 662.19,
+   "qh2045": 1117.59
+  },
+  {
+   "stt": "2.8.1",
+   "maNhomDat": "PNN_HT_GT",
+   "ten": "Đất giao thông",
+   "maLoaiDat": "DGT",
+   "ht2025": 311.1,
+   "qh2045": 456.02
+  },
+  {
+   "stt": "2.8.2",
+   "maNhomDat": "PNN_HT_CTR",
+   "ten": "Đất xử lý chất thải rắn",
+   "maLoaiDat": "DRA",
+   "ht2025": 0.46,
+   "qh2045": 1.26
+  },
+  {
+   "stt": "2.8.3",
+   "maNhomDat": "PNN_HT_NT",
+   "ten": "Đất nghĩa trang, nghĩa địa",
+   "maLoaiDat": "NTD",
+   "ht2025": 335.23,
+   "qh2045": 644.78
+  },
+  {
+   "stt": "2.8.4",
+   "maNhomDat": "PNN_HT_K",
+   "ten": "Đất hạ tầng kỹ thuật khác",
+   "maLoaiDat": "DNL; DCT; DPC; DMT; DKT; SCT",
+   "ht2025": 15.4,
+   "qh2045": 15.53
+  },
+  {
+   "stt": "2.9",
+   "maNhomDat": "PNN_SX",
+   "ten": "Đất hạ tầng phục vụ sản xuất",
+   "maLoaiDat": "DTL; PNK",
+   "ht2025": 83.48,
+   "qh2045": 58.79
+  },
+  {
+   "stt": "2.10",
+   "maNhomDat": "PNN_QPAN",
+   "ten": "Đất quốc phòng, an ninh",
+   "maLoaiDat": "CQP; CAN",
+   "ht2025": 106.99,
+   "qh2045": 110.99
+  },
+  {
+   "stt": "3",
+   "maNhomDat": "KHAC",
+   "ten": "Đất khác",
+   "maLoaiDat": "",
+   "ht2025": 517.34,
+   "qh2045": 486.78
+  },
+  {
+   "stt": "3.1",
+   "maNhomDat": "KHAC_MN",
+   "ten": "Đất sông ngòi, kênh rạch, suối và mặt nước chuyên dùng",
+   "maLoaiDat": "MNC; SON",
+   "ht2025": 517.33,
+   "qh2045": 486.77
+  },
+  {
+   "stt": "3.2",
+   "maNhomDat": "KHAC_CSD",
+   "ten": "Đất chưa sử dụng",
+   "maLoaiDat": "CSD",
+   "ht2025": 0.01,
+   "qh2045": 0.01
+  }
+ ],
+ "domains": {
+  "DM_BanVe": {
+   "moTa": "Ký hiệu bản vẽ trong hồ sơ QHC xã",
+   "values": {
+    "NEN": "Dữ liệu nền dùng chung",
+    "QH-01": "Sơ đồ vị trí và liên hệ vùng",
+    "QH-2.1": "Bản đồ hiện trạng điều kiện tự nhiên",
+    "QH-2.2": "Bản đồ hiện trạng phân bố dân cư và sử dụng đất",
+    "QH-2.3": "Bản đồ hiện trạng hệ thống hạ tầng xã hội",
+    "QH-2.4": "Bản đồ hiện trạng hệ thống hạ tầng kỹ thuật",
+    "QH-03": "Bản đồ định hướng phát triển không gian",
+    "QH-4.1": "Bản đồ định hướng cao độ nền",
+    "QH-4.2": "Bản đồ định hướng giao thông",
+    "QH-4.3": "Bản đồ định hướng hệ thống điện, cung cấp năng lượng",
+    "QH-4.4": "Bản đồ định hướng cấp nước",
+    "QH-4.5": "Bản đồ định hướng thoát nước và xử lý nước thải",
+    "QH-4.6": "Bản đồ định hướng quản lý chất thải rắn và nghĩa trang",
+    "QH-4.7": "Bản đồ định hướng hạ tầng viễn thông thụ động",
+    "QH-05": "Bản đồ sử dụng đất quy hoạch theo các giai đoạn"
+   }
+  },
+  "DM_PhanLoaiDuLieu": {
+   "moTa": "Phân loại hiện trạng - quy hoạch (TT04 PL I 1.1.4)",
+   "values": {
+    "H": "Dữ liệu mô tả hiện trạng",
+    "Q": "Dữ liệu mô tả định hướng quy hoạch",
+    "K": "Dữ liệu khác"
+   }
+  },
+  "DM_KeThua": {
+   "moTa": "Phân loại theo tính kế thừa (TT04 PL I)",
+   "values": {
+    "1": "Hiện trạng được giữ nguyên trong quy hoạch",
+    "2": "Hiện trạng được nâng cấp, điều chỉnh trong quy hoạch",
+    "3": "Được xác định mới trong quy hoạch",
+    "4": "Hiện trạng không đưa vào quy hoạch"
+   }
+  },
+  "DM_GiaiDoan": {
+   "moTa": "Giai đoạn quy hoạch (Điều 1 khoản 1 dự thảo QĐ: ngắn hạn đến 2035, dài hạn đến 2045)",
+   "values": {
+    "HT2025": "Hiện trạng năm 2025",
+    "GD2035": "Ngắn hạn, đến năm 2035",
+    "GD2045": "Dài hạn, đến năm 2045"
+   }
+  },
+  "DM_NhomDat": {
+   "moTa": "Nhóm đất trong bảng tổng hợp QH sử dụng đất (dự thảo QĐ mục 5.3)",
+   "values": {
+    "NNP": "1. Đất nông nghiệp",
+    "NNP_SX": "1.1 Đất sản xuất nông nghiệp",
+    "NNP_LN": "1.2 Đất lâm nghiệp",
+    "NNP_TS": "1.3 Đất nuôi trồng thủy sản",
+    "NNP_LM": "1.4 Đất làm muối",
+    "NNP_K": "1.5 Đất nông nghiệp khác",
+    "PNN": "2. Đất xây dựng",
+    "PNN_O": "2.1 Đất ở",
+    "PNN_CC": "2.2 Đất công cộng",
+    "PNN_CX": "2.3 Đất cây xanh, thể dục, thể thao",
+    "PNN_TG": "2.4 Đất tôn giáo, danh lam thắng cảnh, di tích, đình đền",
+    "PNN_CN": "2.5 Đất công nghiệp, tiểu thủ công nghiệp và làng nghề",
+    "PNN_KS": "2.6 Đất khoáng sản và sản xuất vật liệu xây dựng",
+    "PNN_K": "2.7 Đất xây dựng các chức năng khác",
+    "PNN_HT": "2.8 Đất hạ tầng kỹ thuật",
+    "PNN_HT_GT": "2.8.1 Đất giao thông",
+    "PNN_HT_CTR": "2.8.2 Đất xử lý chất thải rắn",
+    "PNN_HT_NT": "2.8.3 Đất nghĩa trang, nghĩa địa",
+    "PNN_HT_K": "2.8.4 Đất hạ tầng kỹ thuật khác",
+    "PNN_SX": "2.9 Đất hạ tầng phục vụ sản xuất",
+    "PNN_QPAN": "2.10 Đất quốc phòng, an ninh",
+    "KHAC": "3. Đất khác",
+    "KHAC_MN": "3.1 Đất sông ngòi, kênh rạch, suối và mặt nước chuyên dùng",
+    "KHAC_CSD": "3.2 Đất chưa sử dụng"
+   }
+  },
+  "DM_LoaiDat": {
+   "moTa": "Mã loại đất theo bảng tổng hợp QH sử dụng đất của dự thảo QĐ phê duyệt QHC xã Vật Lại; nhãn có dấu (*) cần xác nhận theo chú giải bản vẽ",
+   "values": {
+    "LUA": "Đất trồng lúa",
+    "HNK": "Đất trồng cây hằng năm khác",
+    "LCN": "Đất trồng cây lâu năm (*)",
+    "RDD": "Đất rừng đặc dụng",
+    "RPH": "Đất rừng phòng hộ",
+    "RSX": "Đất rừng sản xuất",
+    "NTS": "Đất nuôi trồng thủy sản",
+    "LMU": "Đất làm muối",
+    "NKH": "Đất nông nghiệp khác",
+    "CNT": "Đất chăn nuôi tập trung (*)",
+    "ONT": "Đất ở tại nông thôn",
+    "TSC": "Đất xây dựng trụ sở cơ quan",
+    "DYT": "Đất xây dựng cơ sở y tế",
+    "DGD": "Đất xây dựng cơ sở giáo dục và đào tạo",
+    "DVH": "Đất xây dựng cơ sở văn hóa",
+    "DCH": "Đất chợ",
+    "DBV": "Đất công trình bưu chính, viễn thông",
+    "DTT": "Đất xây dựng cơ sở thể dục, thể thao",
+    "DKV": "Đất khu vui chơi, giải trí công cộng, cây xanh",
+    "DDD": "Đất có di tích lịch sử - văn hóa, danh lam thắng cảnh",
+    "TON": "Đất tôn giáo",
+    "TIN": "Đất tín ngưỡng",
+    "SKK": "Đất khu công nghiệp",
+    "SKN": "Đất cụm công nghiệp",
+    "SKC": "Đất cơ sở sản xuất phi nông nghiệp",
+    "SKS": "Đất sử dụng cho hoạt động khoáng sản, sản xuất vật liệu xây dựng",
+    "DKH": "Đất xây dựng cơ sở khoa học và công nghệ",
+    "DXH": "Đất xây dựng cơ sở dịch vụ xã hội",
+    "DNG": "Đất xây dựng cơ sở ngoại giao",
+    "TMD": "Đất thương mại, dịch vụ",
+    "DSK": "Đất xây dựng công trình sự nghiệp khác",
+    "DGT": "Đất giao thông",
+    "DRA": "Đất xử lý chất thải rắn",
+    "NTD": "Đất nghĩa trang, nghĩa địa",
+    "DNL": "Đất công trình năng lượng",
+    "DCT": "Đất công trình cấp, thoát nước (*)",
+    "DPC": "Đất công trình phòng, chống thiên tai (*)",
+    "DMT": "Đất công trình bảo vệ môi trường (*)",
+    "DKT": "Đất công trình khí tượng thủy văn (*)",
+    "SCT": "Đất công trình hạ tầng kỹ thuật khác (*)",
+    "DTL": "Đất công trình thủy lợi",
+    "PNK": "Đất phi nông nghiệp khác",
+    "CQP": "Đất quốc phòng",
+    "CAN": "Đất an ninh",
+    "MNC": "Đất có mặt nước chuyên dùng",
+    "SON": "Đất sông, ngòi, kênh, rạch, suối",
+    "CSD": "Đất chưa sử dụng"
+   }
+  },
+  "DM_PhanVung": {
+   "moTa": "Phân vùng phát triển (dự thảo QĐ mục 5.1)",
+   "values": {
+    "PV_BAC": "Phân vùng phía Bắc quốc lộ 32",
+    "PV_TN": "Phân vùng phía Tây Nam",
+    "PV_ST": "Phân vùng sinh thái"
+   }
+  },
+  "DM_LoaiTruc": {
+   "moTa": "Trục liên kết không gian (dự thảo QĐ mục 5.2: 4 trục ngang, 6 trục dọc)",
+   "values": {
+    "DONG_TAY": "Trục liên kết Đông - Tây",
+    "BAC_NAM": "Trục liên kết Bắc - Nam",
+    "CANH_QUAN": "Hành lang cảnh quan, sinh thái"
+   }
+  },
+  "DM_CapDuong": {
+   "moTa": "Cấp/loại đường",
+   "values": {
+    "QL": "Quốc lộ",
+    "DT": "Đường tỉnh / đường thành phố",
+    "DLX": "Đường liên xã",
+    "DX": "Đường trục xã",
+    "DTH": "Đường thôn, xóm",
+    "DND": "Đường trục chính nội đồng",
+    "DCD": "Đường chuyên dùng",
+    "DBT": "Đường bao thôn",
+    "DS": "Đường sắt",
+    "DTND": "Đường thủy nội địa"
+   }
+  },
+  "DM_LoaiCongTrinhHTXH": {
+   "moTa": "Loại công trình hạ tầng xã hội",
+   "values": {
+    "TS": "Trụ sở cơ quan, tổ chức",
+    "GD_MN": "Trường mầm non",
+    "GD_TH": "Trường tiểu học",
+    "GD_THCS": "Trường trung học cơ sở",
+    "GD_THPT": "Trường trung học phổ thông",
+    "GD_K": "Cơ sở giáo dục khác",
+    "YT": "Trạm y tế, cơ sở y tế",
+    "VH": "Nhà văn hóa, điểm sinh hoạt cộng đồng",
+    "TDTT": "Sân, công trình thể dục thể thao",
+    "CHO": "Chợ",
+    "TMDV": "Thương mại, dịch vụ",
+    "TON": "Cơ sở tôn giáo (chùa, nhà thờ)",
+    "TIN": "Cơ sở tín ngưỡng (đình, đền, miếu)",
+    "DT": "Di tích được xếp hạng",
+    "XH": "Cơ sở trợ giúp xã hội"
+   }
+  },
+  "DM_LoaiThuyVan": {
+   "moTa": "Loại đối tượng thủy văn",
+   "values": {
+    "SONG": "Sông",
+    "KENH": "Kênh",
+    "MUONG": "Mương",
+    "SUOI": "Suối",
+    "AO": "Ao",
+    "HO": "Hồ",
+    "DAM": "Đầm"
+   }
+  },
+  "DM_LoaiCTGiaoThong": {
+   "moTa": "Loại công trình giao thông",
+   "values": {
+    "CAU": "Cầu",
+    "CONG": "Cống qua đường",
+    "NUT": "Nút giao",
+    "BX": "Bến xe",
+    "BD": "Bãi đỗ xe",
+    "BEN": "Bến thủy nội địa",
+    "TDX": "Điểm dừng xe buýt"
+   }
+  },
+  "DM_LoaiCTThuyLoi": {
+   "moTa": "Loại công trình thủy lợi, phòng chống thiên tai",
+   "values": {
+    "TB_TUOI": "Trạm bơm tưới",
+    "TB_TIEU": "Trạm bơm tiêu",
+    "CONG": "Cống",
+    "DAP": "Đập",
+    "TRAN": "Tràn",
+    "DE": "Đê",
+    "KE": "Kè"
+   }
+  },
+  "DM_LoaiCTDien": {
+   "moTa": "Loại công trình điện, năng lượng",
+   "values": {
+    "TBA": "Trạm biến áp",
+    "NMD": "Nhà máy điện",
+    "NLTT": "Năng lượng tái tạo (mặt trời, sinh khối...)",
+    "CXD": "Cửa hàng xăng dầu",
+    "KHI": "Trạm cấp khí đốt"
+   }
+  },
+  "DM_CapDienAp": {
+   "moTa": "Cấp điện áp (kV)",
+   "values": {
+    "500": "500 kV",
+    "220": "220 kV",
+    "110": "110 kV",
+    "35": "35 kV",
+    "22": "22 kV",
+    "10": "10 kV",
+    "0.4": "0,4 kV"
+   }
+  },
+  "DM_LoaiCTCapNuoc": {
+   "moTa": "Loại công trình cấp nước",
+   "values": {
+    "NMN": "Nhà máy nước",
+    "TTA": "Trạm tăng áp",
+    "BC": "Bể chứa, tháp nước",
+    "GK": "Giếng khoan, công trình khai thác",
+    "DLN": "Điểm đấu nối"
+   }
+  },
+  "DM_LoaiCTThoatNuoc": {
+   "moTa": "Loại công trình thoát nước, xử lý nước thải",
+   "values": {
+    "XLNT": "Trạm xử lý nước thải",
+    "TB": "Trạm bơm thoát nước",
+    "CX": "Cửa xả",
+    "HDH": "Hồ điều hòa"
+   }
+  },
+  "DM_LoaiThoatNuoc": {
+   "moTa": "Loại tuyến thoát nước",
+   "values": {
+    "MUA": "Thoát nước mưa",
+    "THAI": "Thoát nước thải",
+    "CHUNG": "Thoát nước chung"
+   }
+  },
+  "DM_LoaiCTCTR": {
+   "moTa": "Loại công trình quản lý chất thải rắn",
+   "values": {
+    "DTK": "Điểm tập kết",
+    "TTC": "Trạm trung chuyển",
+    "KXL": "Khu xử lý chất thải rắn"
+   }
+  },
+  "DM_HinhThucTangNghia": {
+   "moTa": "Hình thức táng / loại nghĩa trang",
+   "values": {
+    "HUNG": "Hung táng",
+    "CAT": "Cát táng",
+    "HOA": "Hỏa táng / lưu tro",
+    "HH": "Hỗn hợp"
+   }
+  },
+  "DM_LoaiCTVienThong": {
+   "moTa": "Loại công trình viễn thông thụ động",
+   "values": {
+    "BTS": "Cột ăng ten, trạm BTS",
+    "BC": "Điểm phục vụ bưu chính",
+    "TC": "Tủ cáp, tủ phối quang",
+    "HG": "Hố ga, bể cáp",
+    "TTDL": "Trung tâm dữ liệu, nhà trạm"
+   }
+  },
+  "DM_PhanKhuChucNang": {
+   "moTa": "Loại khu chức năng trong định hướng không gian",
+   "values": {
+    "TTX": "Trung tâm xã",
+    "DCNT": "Khu dân cư nông thôn hiện hữu",
+    "DCM": "Khu dân cư mới",
+    "CCN": "Cụm công nghiệp",
+    "TMDV": "Khu thương mại, dịch vụ",
+    "NNCNC": "Khu nông nghiệp ứng dụng công nghệ cao",
+    "SXNN": "Vùng sản xuất nông nghiệp",
+    "DLST": "Khu du lịch, sinh thái",
+    "BT": "Khu bảo tồn, di tích",
+    "CX": "Khu cây xanh, mặt nước",
+    "DTR": "Khu dự trữ phát triển",
+    "ANQP": "Khu an ninh, quốc phòng",
+    "VLXD": "Khu tập kết, trung chuyển vật liệu xây dựng",
+    "GMTT": "Khu giết mổ tập trung",
+    "NDST": "Khu nghỉ dưỡng sinh thái",
+    "CVNT": "Công viên nghĩa trang",
+    "CVDS": "Công viên di sản"
+   }
+  }
+ },
+ "thon": [
+  {
+   "maThon": "T01",
+   "tenThon": "Yên Kỳ",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T02",
+   "tenThon": "Vật Lại",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T03",
+   "tenThon": "Phú Hữu",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T04",
+   "tenThon": "Vật Yên",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T05",
+   "tenThon": "Yên Bồ",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T06",
+   "tenThon": "Tri Lai",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T07",
+   "tenThon": "Thái Hòa",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T08",
+   "tenThon": "Phú Châu",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T09",
+   "tenThon": "Đồng Bảng",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T10",
+   "tenThon": "Trung Hà",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T11",
+   "tenThon": "(chưa có nhãn)",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T12",
+   "tenThon": "Phong Châu",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T13",
+   "tenThon": "Tăng Cấu",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T14",
+   "tenThon": "(chưa có nhãn)",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T15",
+   "tenThon": "Vật Phụ",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  },
+  {
+   "maThon": "T16",
+   "tenThon": "(chưa có nhãn)",
+   "ghiChu": "Thôn tự đánh mã theo diện tích giảm dần; ranh polygonize từ lớp CAD ranh gioi cac thon"
+  }
+ ],
+ "lop": {
+  "NEN_RanhGioiXa": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 1,
+   "bbox": [
+    105.335596,
+    21.173089,
+    105.446279,
+    21.252275
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "maXa": {
+     "alias": "Mã ĐVHC xã",
+     "domain": null
+    },
+    "tenXa": {
+     "alias": "Tên xã",
+     "domain": null
+    },
+    "maTinh": {
+     "alias": "Mã ĐVHC cấp tỉnh",
+     "domain": null
+    },
+    "danSo": {
+     "alias": "Dân số (người)",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 33.5
+  },
+  "NEN_RanhGioiThon": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 16,
+   "bbox": [
+    105.335596,
+    21.173089,
+    105.446279,
+    21.252275
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "tenThon": {
+     "alias": "Tên thôn",
+     "domain": null
+    },
+    "danSo": {
+     "alias": "Dân số (người)",
+     "domain": null
+    },
+    "soHo": {
+     "alias": "Số hộ",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 92.5
+  },
+  "NEN_PhamViLapQuyHoach": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 1,
+   "bbox": [
+    105.335596,
+    21.173089,
+    105.446279,
+    21.252275
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "soQuyetDinh": {
+     "alias": "Số QĐ phê duyệt",
+     "domain": null
+    },
+    "ngayQuyetDinh": {
+     "alias": "Ngày QĐ phê duyệt",
+     "domain": null
+    },
+    "phanLoaiKeThua": {
+     "alias": "Phân loại theo tính kế thừa",
+     "domain": "DM_KeThua"
+    },
+    "giaiDoan": {
+     "alias": "Giai đoạn quy hoạch",
+     "domain": "DM_GiaiDoan"
+    },
+    "qhDau": {
+     "alias": "Thời kỳ quy hoạch - bắt đầu",
+     "domain": null
+    },
+    "qhCuoi": {
+     "alias": "Thời kỳ quy hoạch - kết thúc",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 33.5
+  },
+  "NEN_DiaDanh": {
+   "hinhHoc": "Point",
+   "soDoiTuong": 435,
+   "bbox": [
+    105.347504,
+    21.181851,
+    105.436263,
+    21.244271
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiDiaDanh": {
+     "alias": "Loại địa danh",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 174.2
+  },
+  "QH21_ThuyVanVung": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 279,
+   "bbox": [
+    105.336983,
+    21.173089,
+    105.446269,
+    21.251111
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiThuyVan": {
+     "alias": "Loại thủy văn",
+     "domain": "DM_LoaiThuyVan"
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 332.7
+  },
+  "QH21_ThuyVanTuyen": {
+   "hinhHoc": "Multi Line String",
+   "soDoiTuong": 219,
+   "bbox": [
+    105.385933,
+    21.215338,
+    105.419852,
+    21.241246
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiThuyVan": {
+     "alias": "Loại thủy văn",
+     "domain": "DM_LoaiThuyVan"
+    },
+    "beRong": {
+     "alias": "Bề rộng (m)",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "chieuDai": {
+     "alias": "Chiều dài (m)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 130.5
+  },
+  "QH22_SuDungDat": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 3044,
+   "bbox": [
+    105.335596,
+    21.173089,
+    105.446279,
+    21.252275
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "maLoaiDat": {
+     "alias": "Mã loại đất hiện trạng",
+     "domain": "DM_LoaiDat"
+    },
+    "maNhomDat": {
+     "alias": "Nhóm đất",
+     "domain": "DM_NhomDat"
+    },
+    "maKhuDat": {
+     "alias": "Mã khu đất",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 4019.4
+  },
+  "QH22_KhuDanCu": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 539,
+   "bbox": [
+    105.345443,
+    21.176851,
+    105.432894,
+    21.244661
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "danSo": {
+     "alias": "Dân số (người)",
+     "domain": null
+    },
+    "soHo": {
+     "alias": "Số hộ",
+     "domain": null
+    },
+    "matDoXayDung": {
+     "alias": "Mật độ xây dựng (%)",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 718.0
+  },
+  "QH23_CongTrinhHTXH": {
+   "hinhHoc": "Point",
+   "soDoiTuong": 75,
+   "bbox": [
+    105.347803,
+    21.178962,
+    105.408241,
+    21.243278
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiCongTrinh": {
+     "alias": "Loại công trình",
+     "domain": "DM_LoaiCongTrinhHTXH"
+    },
+    "dienTichDat": {
+     "alias": "Diện tích đất (m²)",
+     "domain": null
+    },
+    "tangCao": {
+     "alias": "Tầng cao",
+     "domain": null
+    },
+    "capCongTrinh": {
+     "alias": "Cấp/chuẩn",
+     "domain": null
+    },
+    "tinhTrang": {
+     "alias": "Tình trạng",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 37.9
+  },
+  "QH24_GiaoThongTuyen": {
+   "hinhHoc": "Multi Line String",
+   "soDoiTuong": 781,
+   "bbox": [
+    105.345981,
+    21.174394,
+    105.419842,
+    21.246081
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "capDuong": {
+     "alias": "Cấp đường",
+     "domain": "DM_CapDuong"
+    },
+    "beRongMat": {
+     "alias": "Bề rộng mặt (m)",
+     "domain": null
+    },
+    "beRongNen": {
+     "alias": "Bề rộng nền (m)",
+     "domain": null
+    },
+    "ketCau": {
+     "alias": "Kết cấu mặt",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "chieuDai": {
+     "alias": "Chiều dài (m)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 524.8
+  },
+  "QH24_DeKe": {
+   "hinhHoc": "Multi Line String",
+   "soDoiTuong": 10,
+   "bbox": [
+    105.349576,
+    21.195144,
+    105.437316,
+    21.251483
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiCongTrinh": {
+     "alias": "Loại",
+     "domain": "DM_LoaiCTThuyLoi"
+    },
+    "capDe": {
+     "alias": "Cấp đê",
+     "domain": null
+    },
+    "caoTrinh": {
+     "alias": "Cao trình (m)",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "chieuDai": {
+     "alias": "Chiều dài (m)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 14.8
+  },
+  "QH24_DienCongTrinh": {
+   "hinhHoc": "Point",
+   "soDoiTuong": 19,
+   "bbox": [
+    105.353403,
+    21.215394,
+    105.412333,
+    21.243402
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiCongTrinh": {
+     "alias": "Loại công trình",
+     "domain": "DM_LoaiCTDien"
+    },
+    "capDienAp": {
+     "alias": "Cấp điện áp",
+     "domain": "DM_CapDienAp"
+    },
+    "congSuat": {
+     "alias": "Công suất (kVA/MW)",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 8.1
+  },
+  "QH24_DienTuyen": {
+   "hinhHoc": "Multi Line String",
+   "soDoiTuong": 27,
+   "bbox": [
+    105.349622,
+    21.199645,
+    105.416342,
+    21.228775
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "capDienAp": {
+     "alias": "Cấp điện áp",
+     "domain": "DM_CapDienAp"
+    },
+    "loaiTuyen": {
+     "alias": "Đi nổi/ngầm",
+     "domain": null
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "chieuDai": {
+     "alias": "Chiều dài (m)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 12.6
+  },
+  "QH24_CTRNghiaTrang": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 98,
+   "bbox": [
+    105.347678,
+    21.181785,
+    105.425743,
+    21.244052
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiCongTrinh": {
+     "alias": "Loại (CTR/nghĩa trang)",
+     "domain": null
+    },
+    "hinhThucTang": {
+     "alias": "Hình thức táng",
+     "domain": "DM_HinhThucTangNghia"
+    },
+    "namHienTrang": {
+     "alias": "Năm hiện trạng",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 101.9
+  },
+  "QH03_CongTrinhHTXH": {
+   "hinhHoc": "Point",
+   "soDoiTuong": 1,
+   "bbox": [
+    105.397942,
+    21.220812,
+    105.397942,
+    21.220812
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiCongTrinh": {
+     "alias": "Loại công trình",
+     "domain": "DM_LoaiCongTrinhHTXH"
+    },
+    "dienTichDat": {
+     "alias": "Diện tích đất (m²)",
+     "domain": null
+    },
+    "quyMo": {
+     "alias": "Quy mô (học sinh/giường/chỗ...)",
+     "domain": null
+    },
+    "phanLoaiKeThua": {
+     "alias": "Phân loại theo tính kế thừa",
+     "domain": "DM_KeThua"
+    },
+    "giaiDoan": {
+     "alias": "Giai đoạn quy hoạch",
+     "domain": "DM_GiaiDoan"
+    },
+    "qhDau": {
+     "alias": "Thời kỳ quy hoạch - bắt đầu",
+     "domain": null
+    },
+    "qhCuoi": {
+     "alias": "Thời kỳ quy hoạch - kết thúc",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 0.6
+  },
+  "QH42_GiaoThongTuyen": {
+   "hinhHoc": "Multi Line String",
+   "soDoiTuong": 1522,
+   "bbox": [
+    105.346022,
+    21.175025,
+    105.43853,
+    21.244313
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "capDuong": {
+     "alias": "Cấp đường",
+     "domain": "DM_CapDuong"
+    },
+    "kyHieuMatCat": {
+     "alias": "Ký hiệu mặt cắt",
+     "domain": null
+    },
+    "loGioi": {
+     "alias": "Lộ giới (m)",
+     "domain": null
+    },
+    "beRongMat": {
+     "alias": "Bề rộng mặt (m)",
+     "domain": null
+    },
+    "beRongHe": {
+     "alias": "Bề rộng hè/lề (m)",
+     "domain": null
+    },
+    "diemDau": {
+     "alias": "Điểm đầu",
+     "domain": null
+    },
+    "diemCuoi": {
+     "alias": "Điểm cuối",
+     "domain": null
+    },
+    "phanLoaiKeThua": {
+     "alias": "Phân loại theo tính kế thừa",
+     "domain": "DM_KeThua"
+    },
+    "giaiDoan": {
+     "alias": "Giai đoạn quy hoạch",
+     "domain": "DM_GiaiDoan"
+    },
+    "qhDau": {
+     "alias": "Thời kỳ quy hoạch - bắt đầu",
+     "domain": null
+    },
+    "qhCuoi": {
+     "alias": "Thời kỳ quy hoạch - kết thúc",
+     "domain": null
+    },
+    "chieuDai": {
+     "alias": "Chiều dài (m)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 1116.2
+  },
+  "QH46_NghiaTrang": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 81,
+   "bbox": [
+    105.346681,
+    21.181785,
+    105.423727,
+    21.244485
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "hinhThucTang": {
+     "alias": "Hình thức táng",
+     "domain": "DM_HinhThucTangNghia"
+    },
+    "khoangCachATMT": {
+     "alias": "Khoảng cách ATMT (m)",
+     "domain": null
+    },
+    "phanLoaiKeThua": {
+     "alias": "Phân loại theo tính kế thừa",
+     "domain": "DM_KeThua"
+    },
+    "giaiDoan": {
+     "alias": "Giai đoạn quy hoạch",
+     "domain": "DM_GiaiDoan"
+    },
+    "qhDau": {
+     "alias": "Thời kỳ quy hoạch - bắt đầu",
+     "domain": null
+    },
+    "qhCuoi": {
+     "alias": "Thời kỳ quy hoạch - kết thúc",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 111.2
+  },
+  "QH05_KhuDatQuyHoach": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 2940,
+   "bbox": [
+    105.335596,
+    21.173089,
+    105.446279,
+    21.252275
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "maO": {
+     "alias": "Mã ô quy hoạch (H1...Hn)",
+     "domain": null
+    },
+    "maLoaiDat": {
+     "alias": "Mã loại đất quy hoạch",
+     "domain": "DM_LoaiDat"
+    },
+    "maNhomDat": {
+     "alias": "Nhóm đất",
+     "domain": "DM_NhomDat"
+    },
+    "maLoaiDatHT": {
+     "alias": "Mã loại đất hiện trạng",
+     "domain": "DM_LoaiDat"
+    },
+    "matDoXayDung": {
+     "alias": "Mật độ xây dựng tối đa (%)",
+     "domain": null
+    },
+    "tangCaoMax": {
+     "alias": "Tầng cao tối đa",
+     "domain": null
+    },
+    "heSoSDD": {
+     "alias": "Hệ số sử dụng đất",
+     "domain": null
+    },
+    "danSoDuKien": {
+     "alias": "Dân số dự kiến (người)",
+     "domain": null
+    },
+    "phanLoaiKeThua": {
+     "alias": "Phân loại theo tính kế thừa",
+     "domain": "DM_KeThua"
+    },
+    "giaiDoan": {
+     "alias": "Giai đoạn quy hoạch",
+     "domain": "DM_GiaiDoan"
+    },
+    "qhDau": {
+     "alias": "Thời kỳ quy hoạch - bắt đầu",
+     "domain": null
+    },
+    "qhCuoi": {
+     "alias": "Thời kỳ quy hoạch - kết thúc",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 4290.4
+  },
+  "QH05_KhuPhatTrien": {
+   "hinhHoc": "Multi Polygon",
+   "soDoiTuong": 105,
+   "bbox": [
+    105.353172,
+    21.192319,
+    105.439746,
+    21.252275
+   ],
+   "truong": {
+    "maDoiTuong": {
+     "alias": "Mã đối tượng",
+     "domain": null
+    },
+    "ten": {
+     "alias": "Tên",
+     "domain": null
+    },
+    "maBanVe": {
+     "alias": "Ký hiệu bản vẽ",
+     "domain": "DM_BanVe"
+    },
+    "phanLoai": {
+     "alias": "Phân loại hiện trạng/quy hoạch",
+     "domain": "DM_PhanLoaiDuLieu"
+    },
+    "maThon": {
+     "alias": "Mã thôn",
+     "domain": null
+    },
+    "loaiKhu": {
+     "alias": "Loại khu",
+     "domain": "DM_PhanKhuChucNang"
+    },
+    "tenDuAn": {
+     "alias": "Tên dự án",
+     "domain": null
+    },
+    "phanLoaiKeThua": {
+     "alias": "Phân loại theo tính kế thừa",
+     "domain": "DM_KeThua"
+    },
+    "giaiDoan": {
+     "alias": "Giai đoạn quy hoạch",
+     "domain": "DM_GiaiDoan"
+    },
+    "qhDau": {
+     "alias": "Thời kỳ quy hoạch - bắt đầu",
+     "domain": null
+    },
+    "qhCuoi": {
+     "alias": "Thời kỳ quy hoạch - kết thúc",
+     "domain": null
+    },
+    "dienTich": {
+     "alias": "Diện tích (ha)",
+     "domain": null
+    },
+    "nguon": {
+     "alias": "Nguồn",
+     "domain": null
+    },
+    "ghiChu": {
+     "alias": "Ghi chú",
+     "domain": null
+    }
+   },
+   "kichThuocKB": 117.2
+  }
+ }
+}
