@@ -22,6 +22,13 @@ Trang web tĩnh tra cứu **Quy hoạch chung xã Vật Lại, thành phố Hà 
 
 > Nền Google dùng ô bản đồ trực tiếp như trang Kiểm tra CSDL. Điều khoản Google Maps Platform không cho phép cách này trên trang công khai;
 > muốn dùng chính thức cần khoá API (Map Tiles API). Xoá 3 dòng `gmap`, `ghyb`, `gsat` trong `assets/config.js` để tắt.
+- Nền 3D: nút **⛰ 3D** bật địa hình 3D (nghiêng 60°, bóng đổ địa hình, bầu trời), giữ chuột phải hoặc Ctrl + kéo để xoay;
+  mở thẳng bằng `ban-do.html?3d=1`. Địa hình lấy từ Mapzen Terrain Tiles (dữ liệu mở trên AWS), hệ số phóng đại ở `DIA_HINH.phongDai`.
+- Lấy từ 3d.aiseess.com (tham chiếu trực tiếp, không lưu trong repo): nền **Nền địa lý (3d.aiseess.com)** trong danh sách bản đồ nền,
+  và lớp ảnh **Quy hoạch chung Hà Nội 2030** trong nhóm "Lớp tham khảo trực tuyến" (`?tk=tk-qhhn2030`). Sửa trong `NEN` và `THAM_KHAO` của `assets/config.js`.
+
+> Trang 3d.aiseess.com không công bố điều khoản sử dụng. Mô hình nhà 3D (3D Tiles) của trang chỉ phủ nội thành Hà Nội, không tới Vật Lại;
+> địa hình của trang dùng Cesium World Terrain qua khoá Cesium ion riêng nên không dùng lại.
 
 ## Công nghệ
 

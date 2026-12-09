@@ -96,8 +96,26 @@ window.QHC = (function () {
     { id: "gsat", ten: "Google vệ tinh", tiles: G("s"), max: 20, attribution: "© Google" },
     { id: "vetinh", ten: "Ảnh vệ tinh Esri", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], max: 19,
       attribution: "Ảnh © Esri, Maxar, Earthstar Geographics" },
+    { id: "aiseess-dialy", ten: "Nền địa lý (3d.aiseess.com)", tiles: ["https://3d.aiseess.com/3dmap/assets/sample-data/vietnam-terrain/{z}/{x}/{y}.png"], max: 12,
+      attribution: "Nền địa lý: 3d.aiseess.com" },
     { id: "trong", ten: "Không nền", tiles: null },
   ];
+
+  // Lớp ảnh tham khảo trực tuyến (tham chiếu thẳng tới máy chủ nguồn, không lưu trong repo).
+  // Hiện trong cây lớp, nhóm "Lớp tham khảo trực tuyến". bounds: vùng phủ [tây, nam, đông, bắc].
+  const THAM_KHAO = [
+    { id: "tk-qhhn2030", ten: "Quy hoạch chung Hà Nội 2030 (ảnh)", nguon: "3d.aiseess.com",
+      tiles: ["https://3d.aiseess.com/3dmap/assets/sample-data/quy-hoach-hn/{z}/{x}/{y}.png"], max: 18,
+      bounds: [105.2753, 20.5376, 106.0469, 21.4019], mo: 0.7, attribution: "QHC Hà Nội 2030: 3d.aiseess.com" },
+  ];
+
+  // Địa hình 3D (nút "⛰ 3D"): mô hình số độ cao dạng ô ảnh Terrarium, dữ liệu mở trên AWS (Mapzen Terrain Tiles).
+  // Trang 3d.aiseess.com dùng Cesium World Terrain qua khoá Cesium ion của họ nên không dùng lại được.
+  const DIA_HINH = {
+    tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", max: 15,
+    phongDai: 1.5, // hệ số phóng đại độ cao
+    attribution: "Địa hình: Mapzen Terrain Tiles (AWS Open Data; SRTM, NASA)",
+  };
 
   // Trường ẩn trong khung thông tin
   const AN_TRUONG = ["maBanVe", "phanLoai", "qhDau", "qhCuoi", "nguon"];
@@ -108,5 +126,5 @@ window.QHC = (function () {
     { ten: "QUẦN ĐẢO TRƯỜNG SA\n(VIỆT NAM)", toaDo: [114.2, 10.2] },
   ];
 
-  return { MAU_LOAI_DAT, LOP, NHOM, CHUYEN_DE, NEN, AN_TRUONG, CHU_QUYEN, DATA: "data/" };
+  return { MAU_LOAI_DAT, LOP, NHOM, CHUYEN_DE, NEN, THAM_KHAO, DIA_HINH, AN_TRUONG, CHU_QUYEN, DATA: "data/" };
 })();

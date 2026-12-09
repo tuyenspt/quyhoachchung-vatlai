@@ -72,15 +72,28 @@
     nenSources["nen-" + n.id] = { type: "raster", tiles: n.tiles, tileSize: 256, maxzoom: n.max, attribution: n.attribution };
     nenLayers.push({ id: "nen-" + n.id, type: "raster", source: "nen-" + n.id, layout: { visibility: "none" } });
   }
+  // lớp ảnh tham khảo trực tuyến + địa hình (nguồn DEM riêng cho địa hình 3D và cho lớp bóng đổ)
+  for (const t of C.THAM_KHAO || []) {
+    nenSources[t.id] = { type: "raster", tiles: t.tiles, tileSize: 256, maxzoom: t.max, bounds: t.bounds, attribution: t.attribution };
+    nenLayers.push({ id: t.id, type: "raster", source: t.id, layout: { visibility: "none" }, paint: { "raster-opacity": t.mo ?? 1 } });
+  }
+  const DH = C.DIA_HINH;
+  if (DH) {
+    const dem = { type: "raster-dem", tiles: DH.tiles, encoding: DH.encoding, tileSize: 256, maxzoom: DH.max };
+    nenSources.dem = { ...dem, attribution: DH.attribution };
+    nenSources["dem-bong"] = dem;
+    nenLayers.push({ id: "bong-dia-hinh", type: "hillshade", source: "dem-bong", layout: { visibility: "none" },
+      paint: { "hillshade-exaggeration": 0.35, "hillshade-shadow-color": "#3d3d3d" } });
+  }
   const kieuNen = () => ({
     version: 8,
     glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
     sources: { ...nenSources },
-    layers: [{ id: "nen-mau", type: "background", paint: { "background-color": "#f2efe9" } }, ...nenLayers.map((x) => ({ ...x, layout: { ...x.layout } })),
+    layers: [{ id: "nen-mau", type: "background", paint: { "background-color": "#f2efe9" } }, ...nenLayers.map((x) => ({ ...x, layout: { ...x.layout }, ...(x.paint ? { paint: { ...x.paint } } : {}) })),
       { id: "moc-nhan", type: "background", paint: { "background-opacity": 0 } }],
   });
   const bbox = meta.lop.NEN_RanhGioiXa.bbox;
-  const map = new maplibregl.Map({ container: "map", style: kieuNen(), bounds: bbox, fitBoundsOptions: { padding: 40 }, hash: "map", maxZoom: 20, attributionControl: { compact: true } });
+  const map = new maplibregl.Map({ container: "map", style: kieuNen(), bounds: bbox, fitBoundsOptions: { padding: 40 }, hash: "map", maxZoom: 20, maxPitch: 80, attributionControl: { compact: true } });
   map.addControl(new maplibregl.NavigationControl(), "top-right");
   map.addControl(new maplibregl.FullscreenControl({ container: $("khung") }), "top-right");
   map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true } }), "top-right");
@@ -198,7 +211,22 @@
         <button class="phong" data-phong="${id}" title="Phóng tới lớp">⤢</button></div>`;
     }).join("") + "</div>";
   }).join("");
-  $("cayLop").addEventListener("change", (e) => { if (e.target.dataset.lop) datHien(e.target.dataset.lop, e.target.checked); });
+  // nhóm lớp tham khảo trực tuyến (ảnh raster từ máy chủ ngoài)
+  if ((C.THAM_KHAO || []).length) $("cayLop").insertAdjacentHTML("beforeend", `<div class="nhom-lop"><h4>Lớp tham khảo trực tuyến <small>(${C.THAM_KHAO.length})</small></h4>` +
+    C.THAM_KHAO.map((t) => `<div class="dong-lop" data-ten="${boDau(t.ten + " " + t.nguon)}"><input type="checkbox" id="cb-${t.id}" data-tk="${t.id}"><i class="sw" style="background:linear-gradient(135deg,#f7b2a8,#fff7c9,#9fd38c,#9bd7f0)"></i>
+      <label for="cb-${t.id}">${t.ten}<br><span class="tai">Nguồn: ${t.nguon}</span></label>
+      <input type="range" min="0" max="1" step="0.1" value="${t.mo ?? 1}" data-motk="${t.id}" title="Độ trong suốt">
+      <button class="phong" data-phongtk="${t.id}" title="Phóng tới xã">⤢</button></div>`).join("") + "</div>");
+  function datThamKhao(id, on) {
+    for (const m of [map, mapB].filter(Boolean)) if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    $("cb-" + id).checked = on;
+    const u = new URL(location), ds = new Set((u.searchParams.get("tk") || "").split(",").filter(Boolean));
+    on ? ds.add(id) : ds.delete(id);
+    ds.size ? u.searchParams.set("tk", [...ds].join(",")) : u.searchParams.delete("tk"); history.replaceState(null, "", u);
+  }
+  $("cayLop").addEventListener("change", (e) => { if (e.target.dataset.lop) datHien(e.target.dataset.lop, e.target.checked); if (e.target.dataset.tk) datThamKhao(e.target.dataset.tk, e.target.checked); });
+  $("cayLop").addEventListener("input", (e) => { const id = e.target.dataset.motk; if (id) for (const m of [map, mapB].filter(Boolean)) if (m.getLayer(id)) m.setPaintProperty(id, "raster-opacity", +e.target.value); });
+  $("cayLop").addEventListener("click", (e) => { if (e.target.dataset.phongtk) { if (!$("cb-" + e.target.dataset.phongtk).checked) datThamKhao(e.target.dataset.phongtk, true); map.fitBounds(bbox, { padding: 40 }); } });
   $("cayLop").addEventListener("click", async (e) => {
     const id = e.target.dataset.phong; if (!id) return;
     if (!trangThai.hien.has(id)) await datHien(id, true);
@@ -457,6 +485,8 @@
       await new Promise((r) => mapB.on("load", r));
       datNen(mapB, $("chonNen").value);
       caiDat(mapB);
+      for (const t of C.THAM_KHAO || []) if (map.getLayoutProperty(t.id, "visibility") === "visible") mapB.setLayoutProperty(t.id, "visibility", "visible");
+      if (bat3D) dat3DCho(mapB, true);
       for (const id of ["QH05_KhuDatQuyHoach", "NEN_RanhGioiThon", "NEN_RanhGioiXa"]) await themLop(mapB, id);
       dongBo(map, mapB); dongBo(mapB, map);
       mapB.on("click", (e) => map.fire("click", { lngLat: e.lngLat, point: e.point, originalEvent: e.originalEvent }));
@@ -492,6 +522,23 @@
   $("nutNhan").onclick = () => datNhan(!trangThai.nhan);
   $("nutNhan").classList.toggle("on", trangThai.nhan);
 
+  // ---------- nền 3D (địa hình) ----------
+  let bat3D = false;
+  function dat3DCho(m, on) {
+    if (!DH) return;
+    m.setTerrain(on ? { source: "dem", exaggeration: DH.phongDai || 1 } : null);
+    m.setLayoutProperty("bong-dia-hinh", "visibility", on ? "visible" : "none");
+    try { m.setSky(on ? { "sky-color": "#9ccbf0", "horizon-color": "#e8f1f8", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.6, "fog-color": "#e8f1f8", "fog-ground-blend": 0.4 } : undefined); } catch {}
+  }
+  function dat3D(on, bay = true) {
+    bat3D = on;
+    $("nut3D").classList.toggle("on", on);
+    for (const m of [map, mapB].filter(Boolean)) dat3DCho(m, on);
+    if (bay) map.easeTo({ pitch: on ? 60 : 0, bearing: on ? map.getBearing() || -20 : 0, duration: 1200 });
+    const u = new URL(location); on ? u.searchParams.set("3d", "1") : u.searchParams.delete("3d"); history.replaceState(null, "", u);
+  }
+  if (DH) $("nut3D").onclick = () => dat3D(!bat3D); else $("nut3D").remove();
+
   // ---------- toạ độ con trỏ (VN-2000) ----------
   map.on("mousemove", (e) => { $("toaDo").textContent = "VN-2000 " + window.VN2000.chuoi(e.lngLat.lng, e.lngLat.lat); });
   map.on("mouseout", () => ($("toaDo").textContent = ""));
@@ -500,4 +547,6 @@
   await moChuyenDe(trangThai.cd || "quy-hoach-sdd");
   if (trangThai.thon) datThon(trangThai.thon);
   if (qs.get("ss") === "1" && !soSanhBat) batSoSanh();
+  for (const id of (qs.get("tk") || "").split(",")) if ($("cb-" + id)) datThamKhao(id, true);
+  if (qs.get("3d") === "1") dat3D(true, map.getPitch() === 0);
 })();
